@@ -15,22 +15,17 @@
 #define TEMPS_ENTRE_SYL 0.01
 
 //Renvoie un tableau contenant débuts1, fins1, debuts2, fins2 où finS1 et début s2 ont nb_ech sample
-//id correspond au nombre de samples de la séparation, ie la longueur du fondu
+//id correspond au type nombre de samples de la séparation, cad la longueur du fondu
 sound_t** separe_son (sound_t* s1, sound_t* s2, int id){
 
     assert(id==0 || id==1 || id==2);
     int nb_ech =0;
-
     if (id == 0) {
         nb_ech =FE * TEMPS_CONS;
     }
-
-
     if (id == 1) {
         nb_ech =FE * TEMPS_VOY;
     }
-
-
     if (id == 2) {
         nb_ech =FE * TEMPS_ENTRE_SYL;
     }
@@ -78,7 +73,6 @@ sound_t** separe_son (sound_t* s1, sound_t* s2, int id){
             fins2->samples [i - nb_ech] = s2->samples[i];
         }
     }
-    printf("separe son ok \n");
     return res;
 
 }
@@ -104,7 +98,6 @@ sound_t* fenetre_hann(sound_t* fin, sound_t* deb , int fe){
         res->samples[i] = fin_son*fin->samples[i] + debut_son*deb->samples[i];
         
     }
-    printf("hann ok \n");
     return res;
 
 
